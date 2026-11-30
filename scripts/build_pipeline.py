@@ -95,6 +95,21 @@ def read_source(path: Path) -> tuple[pd.DataFrame, dict[str, int]]:
     return frame, quality
 
 
+def ingest_and_clean(path: Path = RAW_DEFAULT) -> tuple[pd.DataFrame, dict[str, int]]:
+    frame, quality = read_source(Path(path).resolve())
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(
+        OUTPUT / "cleaned_sales.csv.gz",
+        index=False,
+        compression="gzip",
+    )
+    (OUTPUT / "data_quality.json").write_text(
+        json.dumps(quality, indent=2, allow_nan=False),
+        encoding="utf-8",
+    )
+    return frame, quality
+
+
 def canonical_dimension(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     keys = ["item_code", "supplier_name"]
     conflict_counts = frame.groupby(keys, dropna=False).agg(
@@ -336,7 +351,9 @@ def build_workbook(monthly: pd.DataFrame, forecast: pd.DataFrame, metrics: dict)
     chart.width = 16
     predictions.add_chart(chart, "G2")
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    workbook.save(ROOT / "excel_model" / "beverage_demand_model.xlsx")
+    workbook_path = ROOT / "excel_model" / "beverage_demand_model.xlsx"
+    workbook_path.parent.mkdir(parents=True, exist_ok=True)
+    workbook.save(workbook_path)
 
 
 def create_dashboard(monthly: pd.DataFrame, forecast: pd.DataFrame, metrics: dict) -> None:
@@ -426,7 +443,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build the beverage sales analytics pipeline.")
     parser.add_argument("--input", type=Path, default=RAW_DEFAULT, help="Path to the source monthly CSV.")
     args = parser.parse_args()
-    frame, quality = read_source(args.input.resolve())
+    frame, quality = ingest_and_clean(args.input)
     products, conflicting_products = canonical_dimension(frame)
     monthly, coverage = build_monthly(frame)
     latest = coverage.loc[coverage["is_observed"]].iloc[-1]
