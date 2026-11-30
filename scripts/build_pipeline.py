@@ -149,6 +149,22 @@ def build_monthly(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
             source_rows=("item_code", "size"),
         )
     )
+    observed_categories = (
+        frame[["year", "month"]].drop_duplicates().assign(_join_key=1)
+        .merge(
+            frame[["item_type"]].drop_duplicates().assign(_join_key=1),
+            on="_join_key",
+        )
+        .drop(columns="_join_key")
+    )
+    types = observed_categories.merge(
+        types,
+        on=["year", "month", "item_type"],
+        how="left",
+        validate="one_to_one",
+    )
+    types[MEASURES] = types[MEASURES].fillna(0)
+    types["source_rows"] = types["source_rows"].fillna(0).astype("int64")
     all_months = pd.period_range(
         f"{frame['year'].min()}-01", f"{frame['year'].max()}-12", freq="M"
     )
@@ -159,6 +175,10 @@ def build_monthly(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     coverage["source_rows"] = coverage["source_rows"].fillna(0).astype("int64")
     coverage["is_observed"] = coverage["source_rows"].gt(0)
     return types.sort_values(["year", "month", "item_type"]), coverage
+
+
+def make_month_key(year: pd.Series, month: pd.Series) -> pd.Series:
+    return year.astype("int64") * 100 + month.astype("int64")
 
 
 def make_forecasts(
@@ -232,7 +252,7 @@ def create_database(
         connection.execute("PRAGMA foreign_keys = ON")
         connection.executescript(schema.read_text(encoding="utf-8"))
         months = coverage.loc[coverage["is_observed"]].copy()
-        months["month_key"] = months["year"] * 100 + months["month"]
+        months["month_key"] = make_month_key(months["year"], months["month"])
         months["month_name"] = months["month_start"].dt.strftime("%B")
         months["quarter"] = months["month_start"].dt.quarter
         months[["month_key", "month_start", "year", "month", "quarter", "month_name"]].to_sql(
@@ -257,7 +277,7 @@ def create_database(
             on=["item_code", "supplier_name"],
             validate="many_to_one",
         )
-        fact["month_key"] = fact["year"] * 100 + fact["month"]
+        fact["month_key"] = make_month_key(fact["year"], fact["month"])
         fact[
             [
                 "month_key",
@@ -340,17 +360,27 @@ def build_workbook(monthly: pd.DataFrame, forecast: pd.DataFrame, metrics: dict)
         sheet.sheet_view.showGridLines = False
 
     chart = LineChart()
-    chart.title = "Retail sales by category"
+    chart.title = "Total monthly retail-sales forecast"
     chart.y_axis.title = "Retail sales ($)"
     chart.x_axis.title = "Forecast month"
+    monthly_forecast = (
+        forecast.groupby("forecast_month", as_index=False)["forecast_retail_sales_usd"]
+        .sum()
+        .sort_values("forecast_month")
+    )
+    predictions.cell(row=1, column=7, value="Forecast month")
+    predictions.cell(row=1, column=8, value="Total retail sales forecast ($)")
+    for index, row in enumerate(monthly_forecast.itertuples(index=False), start=2):
+        predictions.cell(row=index, column=7, value=row.forecast_month)
+        predictions.cell(row=index, column=8, value=float(row.forecast_retail_sales_usd))
     chart.add_data(
-        Reference(predictions, min_col=3, max_col=3, min_row=1, max_row=predictions.max_row),
+        Reference(predictions, min_col=8, max_col=8, min_row=1, max_row=len(monthly_forecast) + 1),
         titles_from_data=True,
     )
-    chart.set_categories(Reference(predictions, min_col=1, min_row=2, max_row=predictions.max_row))
+    chart.set_categories(Reference(predictions, min_col=7, min_row=2, max_row=len(monthly_forecast) + 1))
     chart.height = 8
     chart.width = 16
-    predictions.add_chart(chart, "G2")
+    predictions.add_chart(chart, "J2")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     workbook_path = ROOT / "excel_model" / "beverage_demand_model.xlsx"
     workbook_path.parent.mkdir(parents=True, exist_ok=True)
@@ -537,6 +567,8 @@ def main() -> None:
             "warehouse_q4_vs_non_q4_pct": round((warehouse_q4 / warehouse_other - 1) * 100, 1) if warehouse_other else None,
         }
 
+    observed_coverage = coverage.loc[coverage["is_observed"]]
+    first_observed = observed_coverage.iloc[0]
     total_retail = float(frame["retail_sales_usd"].sum())
     category_totals = monthly.groupby("item_type")["retail_sales_usd"].sum().sort_values(ascending=False)
     forecast_start = pd.Period(year=int(latest["year"]), month=int(latest["month"]), freq="M") + 1
@@ -544,7 +576,7 @@ def main() -> None:
         "source": {
             **quality,
             "file_name": args.input.name,
-            "date_start": f"{int(coverage.loc[coverage['is_observed'], 'year'].min())}-{int(coverage.loc[coverage['is_observed'], 'month'].min()):02d}",
+            "date_start": f"{int(first_observed['year'])}-{int(first_observed['month']):02d}",
             "date_end": f"{int(latest['year'])}-{int(latest['month']):02d}",
             "distinct_suppliers": int(frame["supplier_name"].nunique()),
             "distinct_item_codes": int(frame["item_code"].nunique()),

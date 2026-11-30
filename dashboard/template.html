@@ -51,7 +51,7 @@
 const DATA = __DATA__;
 const fmt = new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
 const money = v => "$"+fmt.format(v||0);
-const cats = Object.keys(DATA.metrics.retail_sales_by_category);
+const cats = Object.keys(DATA.metrics.retail_sales_by_category).sort((a,b)=>DATA.metrics.retail_sales_by_category[b]-DATA.metrics.retail_sales_by_category[a]);
 document.getElementById("period").textContent = `Observed ${DATA.metrics.source.date_start} – ${DATA.metrics.source.date_end}`;
 document.getElementById("cards").innerHTML = [
   ["RETAIL SALES",money(DATA.metrics.totals.retail_sales_usd),"recorded dollars across observed months"],

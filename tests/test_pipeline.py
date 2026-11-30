@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from scripts.build_pipeline import build_monthly, make_forecasts, read_source
+from scripts.build_pipeline import build_monthly, make_forecasts, make_month_key, read_source
 
 
 class PipelineTests(unittest.TestCase):
@@ -43,6 +43,14 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(coverage), 12)
         self.assertFalse(coverage.loc[coverage["month"].eq(2), "is_observed"].item())
         self.assertEqual(coverage.loc[coverage["month"].eq(2), "source_rows"].item(), 0)
+
+    def test_month_key_avoids_overflow_for_small_integer_years(self):
+        keys = make_month_key(
+            pd.Series([2026], dtype="int16"),
+            pd.Series([6], dtype="int8"),
+        )
+
+        self.assertEqual(keys.item(), 202606)
 
     def test_forecast_starts_after_latest_month_and_uses_category_fallback(self):
         monthly = pd.DataFrame(
