@@ -2,11 +2,15 @@
 
 An end-to-end analytics project built from monthly beverage retail, transfer, and warehouse data. It ingests the source CSV, cleans and models records into a relational SQLite star schema, produces a transparent category-level 12-month forecast, and publishes an interactive dashboard and Excel model.
 
-## Executive dashboard
+## Explore the dashboard
+
+[Open the interactive dashboard](dashboard/index.html) · [Run the analysis notebook](montgomerysales.ipynb) · [Download the Excel model](excel_model/beverage_demand_model.xlsx)
+
+Click the animated preview to open the dashboard:
+
+[![Animated preview of the 12-month beverage demand forecast](dashboard/screenshots/forecast_animation.gif)](dashboard/index.html)
 
 ![Executive dashboard showing recorded retail sales by category, 12-month seasonal baseline, data coverage, and retail mix](dashboard/screenshots/dashboard_overview.png)
-
-Open [the interactive dashboard](dashboard/index.html) in a browser. Use the category selector to explore recorded retail sales and forecast values.
 
 ## Quantified takeaways
 
@@ -59,6 +63,7 @@ The build produces:
 - `data/processed/monthly_category_actuals.csv`, `monthly_coverage.csv`, and `category_forecast_12m.csv`
 - `data/processed/cleaned_sales.csv.gz`, `data_quality.json`, `pipeline_metrics.json`, and `beverage_supply_chain.sqlite`
 - `dashboard/index.html` and `dashboard/screenshots/dashboard_overview.png`
+- `dashboard/screenshots/forecast_animation.gif`
 - `excel_model/beverage_demand_model.xlsx`
 
 ## Data model and method

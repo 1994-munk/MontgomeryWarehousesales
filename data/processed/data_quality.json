@@ -1,0 +1,9 @@
+{
+  "source_rows": 352419,
+  "missing_supplier_rows": 217,
+  "missing_item_type_rows": 1,
+  "missing_retail_sales_rows": 7,
+  "missing_retail_transfers_rows": 0,
+  "missing_warehouse_sales_rows": 0,
+  "duplicate_source_rows": 0
+}

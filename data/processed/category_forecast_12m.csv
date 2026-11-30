@@ -1,0 +1,109 @@
+forecast_month,year,month,item_type,method,forecast_retail_sales_usd,forecast_retail_transfers_units,forecast_warehouse_sales_units
+2026-10-01,2026,10,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2026-11-01,2026,11,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2026-12-01,2026,12,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2027-01-01,2027,1,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2027-02-01,2027,2,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2027-03-01,2027,3,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2027-04-01,2027,4,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2027-05-01,2027,5,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2027-06-01,2027,6,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2027-07-01,2027,7,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2027-08-01,2027,8,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2027-09-01,2027,9,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2026-10-01,2026,10,BEER,Historical same-calendar-month average; category mean fallback,23041.97,22128.38,271831.08
+2026-11-01,2026,11,BEER,Historical same-calendar-month average; category mean fallback,24714.38,24480.76,261003.9
+2026-12-01,2026,12,BEER,Historical same-calendar-month average; category mean fallback,28822.16,24978.53,250504.32
+2027-01-01,2027,1,BEER,Historical same-calendar-month average; category mean fallback,17321.71,20175.84,224274.8
+2027-02-01,2027,2,BEER,Historical same-calendar-month average; category mean fallback,18827.42,17012.05,208534.28
+2027-03-01,2027,3,BEER,Historical same-calendar-month average; category mean fallback,25557.87,26614.92,251962.72
+2027-04-01,2027,4,BEER,Historical same-calendar-month average; category mean fallback,20535.97,21679.38,246457.69
+2027-05-01,2027,5,BEER,Historical same-calendar-month average; category mean fallback,27905.13,24966.79,321526.33
+2027-06-01,2027,6,BEER,Historical same-calendar-month average; category mean fallback,23828.65,25678.61,298574.02
+2027-07-01,2027,7,BEER,Historical same-calendar-month average; category mean fallback,25358.47,23675.04,303545.0
+2027-08-01,2027,8,BEER,Historical same-calendar-month average; category mean fallback,21292.24,23123.28,283481.16
+2027-09-01,2027,9,BEER,Historical same-calendar-month average; category mean fallback,20905.13,19456.65,271510.87
+2026-10-01,2026,10,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-6127.0
+2026-11-01,2026,11,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-5236.0
+2026-12-01,2026,12,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-4892.0
+2027-01-01,2027,1,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-5329.33
+2027-02-01,2027,2,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-4565.0
+2027-03-01,2027,3,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-3991.0
+2027-04-01,2027,4,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-5533.0
+2027-05-01,2027,5,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-5536.0
+2027-06-01,2027,6,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-5239.67
+2027-07-01,2027,7,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-4372.0
+2027-08-01,2027,8,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-4848.67
+2027-09-01,2027,9,DUNNAGE,Historical same-calendar-month average; category mean fallback,0.0,0.0,-4279.5
+2026-10-01,2026,10,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,5586.0
+2026-11-01,2026,11,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,5237.0
+2026-12-01,2026,12,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,4834.0
+2027-01-01,2027,1,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,4946.0
+2027-02-01,2027,2,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,4578.0
+2027-03-01,2027,3,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,4105.0
+2027-04-01,2027,4,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,5217.0
+2027-05-01,2027,5,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,5860.0
+2027-06-01,2027,6,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,5254.0
+2027-07-01,2027,7,KEGS,Historical same-calendar-month average; category mean fallback,0.0,-0.25,4140.5
+2027-08-01,2027,8,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,4906.33
+2027-09-01,2027,9,KEGS,Historical same-calendar-month average; category mean fallback,0.0,0.0,4163.5
+2026-10-01,2026,10,LIQUOR,Historical same-calendar-month average; category mean fallback,32808.49,34843.32,4393.55
+2026-11-01,2026,11,LIQUOR,Historical same-calendar-month average; category mean fallback,36728.57,37135.1,4017.78
+2026-12-01,2026,12,LIQUOR,Historical same-calendar-month average; category mean fallback,49522.28,45260.17,3419.51
+2027-01-01,2027,1,LIQUOR,Historical same-calendar-month average; category mean fallback,29050.77,27729.52,3916.01
+2027-02-01,2027,2,LIQUOR,Historical same-calendar-month average; category mean fallback,29333.71,28241.21,3459.09
+2027-03-01,2027,3,LIQUOR,Historical same-calendar-month average; category mean fallback,36399.21,38442.06,3479.26
+2027-04-01,2027,4,LIQUOR,Historical same-calendar-month average; category mean fallback,29719.95,30490.38,4483.78
+2027-05-01,2027,5,LIQUOR,Historical same-calendar-month average; category mean fallback,34570.71,32482.97,5420.93
+2027-06-01,2027,6,LIQUOR,Historical same-calendar-month average; category mean fallback,34412.68,34539.49,9439.52
+2027-07-01,2027,7,LIQUOR,Historical same-calendar-month average; category mean fallback,34266.79,34462.9,6906.11
+2027-08-01,2027,8,LIQUOR,Historical same-calendar-month average; category mean fallback,32700.72,32617.06,7364.02
+2027-09-01,2027,9,LIQUOR,Historical same-calendar-month average; category mean fallback,31710.65,32016.76,6493.41
+2026-10-01,2026,10,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,1400.13,989.3,1035.3
+2026-11-01,2026,11,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,1497.77,973.12,1066.4
+2026-12-01,2026,12,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,1316.44,1128.42,945.75
+2027-01-01,2027,1,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,1031.29,931.98,1085.21
+2027-02-01,2027,2,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,892.63,850.06,902.75
+2027-03-01,2027,3,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,1596.29,1370.5,1017.67
+2027-04-01,2027,4,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,993.85,1039.12,1011.42
+2027-05-01,2027,5,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,1302.34,1170.46,1255.34
+2027-06-01,2027,6,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,2363.51,1628.88,1862.89
+2027-07-01,2027,7,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,3016.55,1551.23,1637.86
+2027-08-01,2027,8,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,2137.64,1466.0,1707.36
+2027-09-01,2027,9,NON-ALCOHOL,Historical same-calendar-month average; category mean fallback,2047.22,1202.26,1427.72
+2026-10-01,2026,10,REF,Historical same-calendar-month average; category mean fallback,22.36,18.5,-881.5
+2026-11-01,2026,11,REF,Historical same-calendar-month average; category mean fallback,43.36,14.46,-1264.0
+2026-12-01,2026,12,REF,Historical same-calendar-month average; category mean fallback,41.21,29.0,-1800.0
+2027-01-01,2027,1,REF,Historical same-calendar-month average; category mean fallback,23.48,16.67,-843.67
+2027-02-01,2027,2,REF,Historical same-calendar-month average; category mean fallback,33.94,12.5,-360.5
+2027-03-01,2027,3,REF,Historical same-calendar-month average; category mean fallback,21.02,6.5,-275.5
+2027-04-01,2027,4,REF,Historical same-calendar-month average; category mean fallback,22.62,16.0,-459.0
+2027-05-01,2027,5,REF,Historical same-calendar-month average; category mean fallback,22.4,23.0,-59.0
+2027-06-01,2027,6,REF,Historical same-calendar-month average; category mean fallback,18.41,19.67,29.33
+2027-07-01,2027,7,REF,Historical same-calendar-month average; category mean fallback,25.93,10.5,-185.5
+2027-08-01,2027,8,REF,Historical same-calendar-month average; category mean fallback,13.83,8.67,-2871.67
+2027-09-01,2027,9,REF,Historical same-calendar-month average; category mean fallback,16.29,10.0,-231.75
+2026-10-01,2026,10,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,113.84,387.5,0.0
+2026-11-01,2026,11,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,131.74,630.0,0.0
+2026-12-01,2026,12,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,439.64,918.0,0.0
+2027-01-01,2027,1,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,100.11,295.96,0.0
+2027-02-01,2027,2,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,69.03,406.0,0.0
+2027-03-01,2027,3,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,88.77,424.5,0.0
+2027-04-01,2027,4,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,94.71,340.0,0.0
+2027-05-01,2027,5,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,116.21,408.0,0.0
+2027-06-01,2027,6,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,114.45,473.58,0.0
+2027-07-01,2027,7,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,94.69,492.74,0.0
+2027-08-01,2027,8,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,98.7,437.0,0.0
+2027-09-01,2027,9,STR_SUPPLIES,Historical same-calendar-month average; category mean fallback,140.26,639.5,0.0
+2026-10-01,2026,10,WINE,Historical same-calendar-month average; category mean fallback,31346.89,32363.79,51121.06
+2026-11-01,2026,11,WINE,Historical same-calendar-month average; category mean fallback,36857.93,36966.91,54376.96
+2026-12-01,2026,12,WINE,Historical same-calendar-month average; category mean fallback,51492.76,48815.39,53945.66
+2027-01-01,2027,1,WINE,Historical same-calendar-month average; category mean fallback,27876.33,26413.07,44955.53
+2027-02-01,2027,2,WINE,Historical same-calendar-month average; category mean fallback,29802.11,29314.56,44249.48
+2027-03-01,2027,3,WINE,Historical same-calendar-month average; category mean fallback,33263.01,34101.77,49058.69
+2027-04-01,2027,4,WINE,Historical same-calendar-month average; category mean fallback,28975.48,30069.02,47662.98
+2027-05-01,2027,5,WINE,Historical same-calendar-month average; category mean fallback,31036.31,29005.58,55323.98
+2027-06-01,2027,6,WINE,Historical same-calendar-month average; category mean fallback,25802.63,25252.62,45645.98
+2027-07-01,2027,7,WINE,Historical same-calendar-month average; category mean fallback,24974.55,25926.22,44892.61
+2027-08-01,2027,8,WINE,Historical same-calendar-month average; category mean fallback,24904.02,24532.64,43974.42
+2027-09-01,2027,9,WINE,Historical same-calendar-month average; category mean fallback,25150.13,24518.9,44843.12

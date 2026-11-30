@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+from matplotlib.animation import FuncAnimation, PillowWriter
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -437,6 +438,80 @@ def create_dashboard(monthly: pd.DataFrame, forecast: pd.DataFrame, metrics: dic
     image.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(image, dpi=160, bbox_inches="tight")
     plt.close(fig)
+
+    actual = monthly.groupby(["year", "month"], as_index=False)[
+        "retail_sales_usd"
+    ].sum()
+    actual_dates = pd.to_datetime(
+        actual[["year", "month"]].assign(day=1)
+    )
+    actual_series = pd.Series(actual["retail_sales_usd"].to_numpy(), index=actual_dates)
+    complete_dates = pd.date_range(actual_dates.min(), actual_dates.max(), freq="MS")
+    actual_series = actual_series.reindex(complete_dates)
+    future = (
+        forecast.groupby("forecast_month", as_index=False)["forecast_retail_sales_usd"]
+        .sum()
+        .sort_values("forecast_month")
+    )
+    future_dates = pd.to_datetime(future["forecast_month"])
+    future_values = future["forecast_retail_sales_usd"].to_numpy()
+    last_observed_date = actual_dates.max()
+    last_observed_value = float(actual.loc[actual_dates.idxmax(), "retail_sales_usd"])
+    gif_fig, gif_ax = plt.subplots(figsize=(10, 4.5))
+    max_value = max(float(actual_series.max()), float(future_values.max())) * 1.18
+    gif_ax.set_ylim(0, max_value)
+    gif_ax.set_xlim(complete_dates.min(), future_dates.max())
+    gif_ax.set_ylabel("Retail sales ($)")
+    gif_ax.grid(axis="y", alpha=0.2)
+    gif_ax.set_title("Recorded retail sales → 12-month seasonal baseline", loc="left", fontweight="bold")
+    gif_ax.plot(
+        actual_series.index,
+        actual_series.values,
+        color="#2864dc",
+        linewidth=2,
+        label="Recorded sales",
+    )
+    gif_ax.axvline(last_observed_date, color="#8a97a6", linewidth=1, linestyle=":")
+    forecast_line, = gif_ax.plot(
+        [],
+        [],
+        color="#e08b36",
+        linewidth=2.2,
+        linestyle="--",
+        marker="o",
+        markersize=4,
+        label="Forecast baseline",
+    )
+    gif_ax.legend(frameon=False, loc="upper left")
+    gif_fig.autofmt_xdate()
+
+    def reveal_forecast(frame_index: int):
+        count = max(0, frame_index)
+        if count:
+            forecast_line.set_data(
+                np.concatenate([[last_observed_date], future_dates.iloc[:count].to_numpy()]),
+                np.concatenate([[last_observed_value], future_values[:count]]),
+            )
+        else:
+            forecast_line.set_data([], [])
+        gif_ax.set_xlabel(
+            f"Forecast horizon: {min(count, FORECAST_MONTHS)} of {FORECAST_MONTHS} months"
+        )
+        return (forecast_line,)
+
+    animation = FuncAnimation(
+        gif_fig,
+        reveal_forecast,
+        frames=FORECAST_MONTHS + 1,
+        interval=550,
+        blit=True,
+        repeat=True,
+    )
+    animation.save(
+        ROOT / "dashboard" / "screenshots" / "forecast_animation.gif",
+        writer=PillowWriter(fps=2),
+    )
+    plt.close(gif_fig)
 
 
 def main() -> None:
