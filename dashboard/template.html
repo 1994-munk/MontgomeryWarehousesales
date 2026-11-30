@@ -77,17 +77,29 @@ function draw(){
   const W=720,H=250,L=62,R=12,T=16,B=36;
   const vals=actual.map(x=>x.retail_sales_usd).concat(future.map(x=>x.forecast_retail_sales_usd));
   const ymax=Math.max(...vals)*1.12||1;
-  const x=i=>L+(W-L-R)*i/(actual.length+future.length-1||1), y=v=>H-B-(H-T-B)*v/ymax;
+  const ordinal=d=>d.year*12+d.month-1;
+  const start=ordinal(actual[0]), last=ordinal(actual[actual.length-1]);
+  const end=ordinal(future[future.length-1]);
+  const x=i=>L+(W-L-R)*(i-start)/(end-start||1), y=v=>H-B-(H-T-B)*v/ymax;
   const grid=[0,.25,.5,.75,1].map(p=>{const yy=y(ymax*p);return `<line class="axis" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/><text class="tick" x="${L-8}" y="${yy+3}" text-anchor="end">${money(ymax*p)}</text>`}).join("");
-  const points=actual.map((d,i)=>`${x(i)},${y(d.retail_sales_usd)}`).join(" ");
-  const fc=future.map((d,i)=>`${x(actual.length+i)},${y(d.forecast_retail_sales_usd)}`).join(" ");
-  const ticks=[actual[0],actual[Math.floor(actual.length/2)],actual[actual.length-1],future[future.length-1]].filter(Boolean).map(d=>{const i=d.forecast_month?actual.length+future.indexOf(d):actual.indexOf(d);return `<text class="tick" x="${x(i)}" y="${H-8}" text-anchor="middle">${d.forecast_month?d.forecast_month.slice(0,7):`${d.year}-${String(d.month).padStart(2,"0")}`}</text>`}).join("");
-  document.getElementById("trend").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly retail sales and forecast for ${cat}">${grid}<polyline class="line1" points="${points}"/><polyline class="line2" points="${fc}"/>${ticks}</svg>`;
+  const actualByMonth=new Map(actual.map(d=>[ordinal(d),d]));
+  const segments=[];let segment=[];
+  for(let month=start;month<=last;month++){
+    const value=actualByMonth.get(month);
+    if(value)segment.push(`${x(month)},${y(value.retail_sales_usd)}`);
+    else if(segment.length){segments.push(segment);segment=[]}
+  }
+  if(segment.length)segments.push(segment);
+  const actualLines=segments.map(points=>`<polyline class="line1" points="${points.join(" ")}"/>`).join("");
+  const actualDots=actual.map(d=>`<circle class="point" cx="${x(ordinal(d))}" cy="${y(d.retail_sales_usd)}" r="2.5"/>`).join("");
+  const fc=[[`${x(last)},${y(actual[actual.length-1].retail_sales_usd)}`],...future.map(d=>`${x(ordinal(d))},${y(d.forecast_retail_sales_usd)}`)].join(" ");
+  const ticks=[actual[0],actual[Math.floor(actual.length/2)],actual[actual.length-1],future[future.length-1]].filter(Boolean).map(d=>{const i=d.forecast_month?ordinal(d):ordinal(d);return `<text class="tick" x="${x(i)}" y="${H-8}" text-anchor="middle">${d.forecast_month?d.forecast_month.slice(0,7):`${d.year}-${String(d.month).padStart(2,"0")}`}</text>`}).join("");
+  document.getElementById("trend").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly retail sales and forecast for ${cat}">${grid}${actualLines}${actualDots}<polyline class="line2" points="${fc}"/>${ticks}</svg>`;
 }
 document.getElementById("category").addEventListener("change",draw);draw();
 const evals=DATA.metrics.backtest;
 const scores=Object.values(evals).map(x=>x.weighted_mape_pct).filter(x=>x!==null);
-const backtest=scores.length?`2019 holdout weighted MAPE: ${scores.map(x=>x.toFixed(1)+"%").join(" (retail $, transfers, warehouse units: ")}${scores.length>1?")".repeat(scores.length-1):""}.`:"Holdout error unavailable.";
+const backtest=scores.length?`2019 holdout weighted MAPE: ${evals.retail_sales_usd.weighted_mape_pct.toFixed(1)}% retail dollars, ${evals.retail_transfers_units.weighted_mape_pct.toFixed(1)}% retail transfers, ${evals.warehouse_sales_units.weighted_mape_pct.toFixed(1)}% warehouse units.`:"Holdout error unavailable.";
 document.getElementById("note").textContent=`Forecast: historical same-calendar-month category average; category average fallback when a matching month is unavailable. ${backtest} This is an explanatory baseline, not an inventory recommendation. The source has gaps in ${DATA.metrics.coverage.missing_periods.slice(0,8).join(", ")}${DATA.metrics.coverage.missing_periods.length>8?" and other months":""}. Retail sales are dollars; retail transfers and warehouse sales are reported as units and are not directly comparable.`;
 </script>
 </body></html>

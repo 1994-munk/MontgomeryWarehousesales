@@ -8,7 +8,7 @@
     "missing_warehouse_sales_rows": 0,
     "duplicate_source_rows": 0,
     "file_name": "montgomery retail sales.csv",
-    "date_start": "2017-01",
+    "date_start": "2017-06",
     "date_end": "2026-09",
     "distinct_suppliers": 546,
     "distinct_item_codes": 42689,
@@ -172,17 +172,17 @@
   "backtest": {
     "retail_sales_usd": {
       "holdout_year": 2019,
-      "holdout_category_months": 88,
+      "holdout_category_months": 99,
       "weighted_mape_pct": 8.2
     },
     "retail_transfers_units": {
       "holdout_year": 2019,
-      "holdout_category_months": 88,
+      "holdout_category_months": 99,
       "weighted_mape_pct": 8.51
     },
     "warehouse_sales_units": {
       "holdout_year": 2019,
-      "holdout_category_months": 88,
+      "holdout_category_months": 99,
       "weighted_mape_pct": 11.35
     }
   },

@@ -1,4 +1,5 @@
 year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_units,source_rows
+2017,6,(Unknown type),0.0,0.0,0.0,0
 2017,6,BEER,27863.26,28864.42,326192.94,1760
 2017,6,DUNNAGE,0.0,0.0,-6384.0,4
 2017,6,KEGS,0.0,0.0,6236.0,484
@@ -7,6 +8,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2017,6,REF,30.6,49.0,-66.0,5
 2017,6,STR_SUPPLIES,89.22,302.74,0.0,12
 2017,6,WINE,33129.64,30937.81,47701.46,8357
+2017,7,(Unknown type),0.0,0.0,0.0,0
 2017,7,BEER,27157.11,25045.37,271407.88,1684
 2017,7,DUNNAGE,0.0,0.0,-5805.0,4
 2017,7,KEGS,0.0,-1.0,5229.0,436
@@ -15,6 +17,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2017,7,REF,67.42,13.0,-58.0,5
 2017,7,STR_SUPPLIES,77.86,452.96000000000004,0.0,13
 2017,7,WINE,30730.59,29653.19,41710.91,7922
+2017,8,(Unknown type),0.0,0.0,0.0,0
 2017,8,BEER,23030.13,25747.67,329371.89,1752
 2017,8,DUNNAGE,0.0,0.0,-5940.0,4
 2017,8,KEGS,0.0,0.0,6163.0,524
@@ -23,6 +26,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2017,8,REF,19.54,18.0,-704.0,5
 2017,8,STR_SUPPLIES,77.34,357.0,0.0,13
 2017,8,WINE,30707.45,30341.9,48233.62,8323
+2017,9,(Unknown type),0.0,0.0,0.0,0
 2017,9,BEER,23852.76,21490.18,258320.23,1682
 2017,9,DUNNAGE,0.0,0.0,-5535.0,4
 2017,9,KEGS,0.0,0.0,5354.0,449
@@ -40,6 +44,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2017,10,REF,22.819999999999997,12.0,-1329.0,7
 2017,10,STR_SUPPLIES,84.38,388.0,0.0,13
 2017,10,WINE,33108.76,34455.67,46424.54,8366
+2017,11,(Unknown type),0.0,0.0,0.0,0
 2017,11,BEER,23341.14,25858.78,279490.13,1878
 2017,11,DUNNAGE,0.0,0.0,-5610.0,4
 2017,11,KEGS,0.0,0.0,5663.0,453
@@ -48,6 +53,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2017,11,REF,63.11,8.92,-2130.0,7
 2017,11,STR_SUPPLIES,106.06000000000002,391.0,0.0,11
 2017,11,WINE,38275.92,39335.4,56940.81,9089
+2017,12,(Unknown type),0.0,0.0,0.0,0
 2017,12,BEER,28822.16,24978.53,250504.32,1794
 2017,12,DUNNAGE,0.0,0.0,-4892.0,4
 2017,12,KEGS,0.0,0.0,4834.0,425
@@ -56,6 +62,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2017,12,REF,41.21,29.0,-1800.0,7
 2017,12,STR_SUPPLIES,439.64,918.0,0.0,14
 2017,12,WINE,51492.76,48815.39,53945.66,9062
+2018,1,(Unknown type),0.0,0.0,0.0,0
 2018,1,BEER,16606.33,20661.55,209111.89,1707
 2018,1,DUNNAGE,0.0,0.0,-5623.0,4
 2018,1,KEGS,0.0,0.0,5065.0,433
@@ -64,6 +71,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2018,1,REF,23.66,13.0,-92.0,7
 2018,1,STR_SUPPLIES,56.94,181.96,0.0,11
 2018,1,WINE,29792.72,27073.47,41646.14,8099
+2018,2,(Unknown type),0.0,0.0,0.0,0
 2018,2,BEER,18640.31,17665.72,216587.68,1744
 2018,2,DUNNAGE,0.0,0.0,-4742.0,4
 2018,2,KEGS,0.0,0.0,4721.0,415
@@ -72,6 +80,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2018,2,REF,41.52,20.0,-116.0,5
 2018,2,STR_SUPPLIES,47.76,409.0,0.0,10
 2018,2,WINE,29409.39,30973.35,44331.49,7904
+2019,1,(Unknown type),0.0,0.0,0.0,0
 2019,1,BEER,17117.739999999998,19258.97,232197.46,1743
 2019,1,DUNNAGE,0.0,0.0,-5133.0,4
 2019,1,KEGS,0.0,0.0,4573.0,420
@@ -80,6 +89,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,1,REF,30.75,12.0,-1334.0,6
 2019,1,STR_SUPPLIES,89.95,361.92,0.0,20
 2019,1,WINE,28745.21,27509.95,45062.48,7444
+2019,2,(Unknown type),0.0,0.0,0.0,0
 2019,2,BEER,19014.53,16358.38,200480.88,1713
 2019,2,DUNNAGE,0.0,0.0,-4388.0,4
 2019,2,KEGS,0.0,0.0,4435.0,436
@@ -88,6 +98,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,2,REF,26.35,5.0,-605.0,6
 2019,2,STR_SUPPLIES,90.3,403.0,0.0,17
 2019,2,WINE,30194.83,27655.78,44167.47,7441
+2019,3,(Unknown type),0.0,0.0,0.0,0
 2019,3,BEER,20782.07,22181.85,239801.23,1755
 2019,3,DUNNAGE,0.0,0.0,-5182.0,4
 2019,3,KEGS,0.0,0.0,5600.0,427
@@ -96,6 +107,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,3,REF,19.95,13.0,-519.0,7
 2019,3,STR_SUPPLIES,99.00999999999999,361.0,0.0,18
 2019,3,WINE,30324.1,32943.05,47992.44,7770
+2019,4,(Unknown type),0.0,0.0,0.0,0
 2019,4,BEER,20535.97,21679.38,246457.69,1787
 2019,4,DUNNAGE,0.0,0.0,-5533.0,4
 2019,4,KEGS,0.0,0.0,5217.0,433
@@ -104,6 +116,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,4,REF,22.62,16.0,-459.0,6
 2019,4,STR_SUPPLIES,94.71,340.0,0.0,18
 2019,4,WINE,28975.48,30069.02,47662.98,7815
+2019,5,(Unknown type),0.0,0.0,0.0,0
 2019,5,BEER,27905.13,24966.79,321526.33,1805
 2019,5,DUNNAGE,0.0,0.0,-5536.0,4
 2019,5,KEGS,0.0,0.0,5860.0,450
@@ -112,6 +125,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,5,REF,22.400000000000002,23.0,-59.0,6
 2019,5,STR_SUPPLIES,116.21000000000001,408.0,0.0,18
 2019,5,WINE,31036.31,29005.58,55323.98,7983
+2019,6,(Unknown type),0.0,0.0,0.0,0
 2019,6,BEER,27867.04,27008.42,293539.54,1788
 2019,6,DUNNAGE,0.0,0.0,-5232.0,4
 2019,6,KEGS,0.0,0.0,5358.0,436
@@ -120,6 +134,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,6,REF,24.63,10.0,190.0,5
 2019,6,STR_SUPPLIES,136.53,597.0,0.0,22
 2019,6,WINE,28080.51,25415.51,46547.79,7400
+2019,7,(Unknown type),0.0,0.0,0.0,0
 2019,7,BEER,28776.2,32237.48,322462.99,1868
 2019,7,DUNNAGE,0.0,0.0,-5672.0,4
 2019,7,KEGS,0.0,0.0,5355.0,444
@@ -128,6 +143,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,7,REF,28.15,20.0,-449.0,4
 2019,7,STR_SUPPLIES,112.46,582.0,0.0,19
 2019,7,WINE,27483.01,30573.17,47327.53,7499
+2019,8,(Unknown type),0.0,0.0,0.0,0
 2019,8,BEER,27134.42,27089.25,304173.99,1880
 2019,8,DUNNAGE,0.0,0.0,-5128.0,4
 2019,8,KEGS,0.0,0.0,5267.0,443
@@ -136,6 +152,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,8,REF,21.95,8.0,-7910.0,6
 2019,8,STR_SUPPLIES,110.17,459.0,0.0,18
 2019,8,WINE,28433.64,27171.75,47447.98,7434
+2019,9,(Unknown type),0.0,0.0,0.0,0
 2019,9,BEER,23758.829999999998,24570.92,269258.39,1785
 2019,9,DUNNAGE,0.0,0.0,-5150.0,4
 2019,9,KEGS,0.0,0.0,4951.0,443
@@ -144,6 +161,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,9,REF,17.729999999999997,28.0,-279.0,4
 2019,9,STR_SUPPLIES,126.44,611.0,0.0,17
 2019,9,WINE,26814.72,27246.36,44151.67,7555
+2019,10,(Unknown type),0.0,0.0,0.0,0
 2019,10,BEER,23500.15,21778.0,288670.54,1897
 2019,10,DUNNAGE,0.0,0.0,-5649.0,4
 2019,10,KEGS,0.0,0.0,5650.0,479
@@ -152,6 +170,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,10,REF,21.91,25.0,-434.0,5
 2019,10,STR_SUPPLIES,143.31,387.0,0.0,21
 2019,10,WINE,29585.02,30271.91,55817.57,8008
+2019,11,(Unknown type),0.0,0.0,0.0,0
 2019,11,BEER,26087.62,23102.75,242517.68,1766
 2019,11,DUNNAGE,0.0,0.0,-4862.0,4
 2019,11,KEGS,0.0,0.0,4811.0,411
@@ -160,6 +179,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2019,11,REF,23.61,20.0,-398.0,5
 2019,11,STR_SUPPLIES,157.42,869.0,0.0,21
 2019,11,WINE,35439.95,34598.42,51813.12,7922
+2020,1,(Unknown type),0.0,0.0,0.0,0
 2020,1,BEER,18241.05,20607.0,231515.04,1701
 2020,1,DUNNAGE,0.0,0.0,-5232.0,4
 2020,1,KEGS,0.0,0.0,5200.0,404
@@ -168,6 +188,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2020,1,REF,16.020000000000003,25.0,-1105.0,4
 2020,1,STR_SUPPLIES,153.43,344.0,0.0,24
 2020,1,WINE,25091.07,24655.79,48157.96,7235
+2020,3,(Unknown type),0.0,0.0,0.0,0
 2020,3,BEER,30333.670000000002,31048.0,264124.22,1703
 2020,3,DUNNAGE,0.0,0.0,-2800.0,4
 2020,3,KEGS,0.0,0.0,2610.0,322
@@ -176,6 +197,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2020,3,REF,22.08,0.0,-32.0,3
 2020,3,STR_SUPPLIES,78.53,488.0,0.0,21
 2020,3,WINE,36201.92,35260.49,50124.95,6940
+2020,7,(Unknown type),0.0,0.0,0.0,0
 2020,7,BEER,28907.53,22576.83,363497.98,1729
 2020,7,DUNNAGE,0.0,0.0,-2207.0,4
 2020,7,KEGS,0.0,0.0,2096.0,228
@@ -184,6 +206,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2020,7,REF,8.17,9.0,-224.0,3
 2020,7,STR_SUPPLIES,81.22999999999999,487.0,0.0,20
 2020,7,WINE,25583.51,25117.75,50569.77,6763
+2020,9,(Unknown type),0.0,0.0,0.0,0
 2020,9,BEER,22361.6,19459.0,311034.05,1730
 2020,9,DUNNAGE,0.0,0.0,-2614.0,3
 2020,9,KEGS,0.0,0.0,2661.0,296
@@ -192,6 +215,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2020,9,REF,8.55,3.0,-70.0,2
 2020,9,STR_SUPPLIES,77.34,394.0,0.0,22
 2020,9,WINE,24925.19,23992.23,50372.89,7056
+2026,6,(Unknown type),0.0,0.0,0.0,0
 2026,6,BEER,15755.65,21163.0,275989.57,1721
 2026,6,DUNNAGE,0.0,0.0,-4103.0,4
 2026,6,KEGS,0.0,0.0,4168.0,293
@@ -200,6 +224,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2026,6,REF,0.0,0.0,-36.0,2
 2026,6,STR_SUPPLIES,117.6,521.0,0.0,24
 2026,6,WINE,16197.74,19404.55,42688.69,5838
+2026,7,(Unknown type),0.0,0.0,0.0,0
 2026,7,BEER,16593.05,14840.5,256811.15,1716
 2026,7,DUNNAGE,0.0,0.0,-3804.0,4
 2026,7,KEGS,0.0,0.0,3882.0,310
@@ -208,6 +233,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2026,7,REF,0.0,0.0,-11.0,2
 2026,7,STR_SUPPLIES,107.19,449.0,0.0,22
 2026,7,WINE,16101.09,18360.75,39962.23,5676
+2026,8,(Unknown type),0.0,0.0,0.0,0
 2026,8,BEER,13712.16,16532.91,216897.61000000002,1601
 2026,8,DUNNAGE,0.0,0.0,-3478.0,4
 2026,8,KEGS,0.0,0.0,3289.0,302
@@ -216,6 +242,7 @@ year,month,item_type,retail_sales_usd,retail_transfers_units,warehouse_sales_uni
 2026,8,REF,0.0,0.0,-1.0,1
 2026,8,STR_SUPPLIES,108.6,495.0,0.0,20
 2026,8,WINE,15570.960000000001,16084.27,36241.66,5711
+2026,9,(Unknown type),0.0,0.0,0.0,0
 2026,9,BEER,13647.32,12306.5,247430.8,1720
 2026,9,DUNNAGE,0.0,0.0,-3819.0,4
 2026,9,KEGS,0.0,0.0,3688.0,289

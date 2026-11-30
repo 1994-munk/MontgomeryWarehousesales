@@ -1,16 +1,16 @@
 forecast_month,year,month,item_type,method,forecast_retail_sales_usd,forecast_retail_transfers_units,forecast_warehouse_sales_units
-2026-10-01,2026,10,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2026-11-01,2026,11,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2026-12-01,2026,12,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2027-01-01,2027,1,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2027-02-01,2027,2,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2027-03-01,2027,3,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2027-04-01,2027,4,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2027-05-01,2027,5,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2027-06-01,2027,6,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2027-07-01,2027,7,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2027-08-01,2027,8,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
-2027-09-01,2027,9,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,1.0
+2026-10-01,2026,10,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.5
+2026-11-01,2026,11,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2026-12-01,2026,12,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2027-01-01,2027,1,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2027-02-01,2027,2,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2027-03-01,2027,3,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2027-04-01,2027,4,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2027-05-01,2027,5,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2027-06-01,2027,6,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2027-07-01,2027,7,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2027-08-01,2027,8,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
+2027-09-01,2027,9,(Unknown type),Historical same-calendar-month average; category mean fallback,0.0,0.0,0.0
 2026-10-01,2026,10,BEER,Historical same-calendar-month average; category mean fallback,23041.97,22128.38,271831.08
 2026-11-01,2026,11,BEER,Historical same-calendar-month average; category mean fallback,24714.38,24480.76,261003.9
 2026-12-01,2026,12,BEER,Historical same-calendar-month average; category mean fallback,28822.16,24978.53,250504.32

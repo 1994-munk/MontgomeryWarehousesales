@@ -14,12 +14,14 @@ Click the animated preview to open the dashboard:
 
 ## Quantified takeaways
 
-The figures below are calculated from the source records by `scripts/build_pipeline.py`; Q4 comparisons are averages over observed months only. Source periods are incomplete, so they should not be read as a complete-year comparison.
+The figures below are calculated from the source records by `scripts/build_pipeline.py`. There are **28 observed months out of 120** between June 2017 and September 2026; Q4 comparisons use the five Q4 months that have source records and are not complete-year comparisons.
 
-- **Leading category:** see the category share and sales in `data/processed/pipeline_metrics.json`.
-- **Observed Q4 retail pattern:** category-level Q4 versus non-Q4 monthly retail differences are recorded in the same metrics file. Retail sales are dollars; warehouse sales and transfers are units.
-- **Coverage caveat:** the source includes long calendar gaps. Missing periods are surfaced in the dashboard and are never imputed as zero demand.
-- **Forecast outlook:** the 12-month retail-sales baseline and 2019 holdout weighted-MAPE scores are included in the generated metrics. This is a seasonal-average benchmark, not an inventory recommendation.
+- **Liquor leads:** **$936,755** in recorded retail sales, or **38.5%** of the **$2.44M** total.
+- **Liquor's observed Q4 pattern:** monthly retail dollars averaged **16.0% higher** than its non-Q4 observed months, while warehouse units averaged **33.3% lower**.
+- **Wine also lifted:** Q4 observed-month retail dollars averaged **38.9% higher**, with warehouse units **15.8% higher** than non-Q4 observed months.
+- **Baseline outlook:** **$1.08M** in retail sales forecast for Oct 2026–Sep 2027. The 2019 holdout baseline WMAPE was **8.2% for retail dollars** and **11.4% for warehouse units** across 99 category-months.
+
+These are descriptive signals, not causal findings. **92 of 120 calendar months have no source records**; those periods are surfaced as gaps and never imputed as zero demand. The forecast/backtest should not be used as an inventory recommendation without validating complete, continuous source history.
 
 ## Repository layout
 
@@ -27,6 +29,8 @@ The figures below are calculated from the source records by `scripts/build_pipel
 data/
   raw/                     Source CSV
   processed/               Monthly actuals, coverage, forecasts, metrics, SQLite database
+01_ingest_and_clean.py     Standalone source-ingestion and cleaning command
+montgomerysales.ipynb      Executable end-to-end notebook with cleaning steps
 dashboard/
   index.html               Generated interactive dashboard
   screenshots/             README-ready dashboard image

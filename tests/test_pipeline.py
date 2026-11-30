@@ -1,8 +1,13 @@
 import tempfile
 import unittest
 from pathlib import Path
+import sys
 
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.build_pipeline import build_monthly, make_forecasts, make_month_key, read_source
 

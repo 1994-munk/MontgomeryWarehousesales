@@ -10,6 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 from matplotlib.animation import FuncAnimation, PillowWriter
 import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 import numpy as np
 import pandas as pd
 from openpyxl import Workbook
@@ -410,11 +411,33 @@ def create_dashboard(monthly: pd.DataFrame, forecast: pd.DataFrame, metrics: dic
             "font.family": "DejaVu Sans",
         }
     )
-    fig, axes = plt.subplots(2, 2, figsize=(15, 9), gridspec_kw={"height_ratios": [0.85, 2]})
-    fig.suptitle("BEVERAGE SUPPLY CHAIN | MONTHLY EXECUTIVE BRIEF", x=0.07, y=0.98, ha="left", fontsize=18, fontweight="bold")
-    fig.text(0.07, 0.94, "Montgomery County beverage sales • observed months only • baseline forecast", color="#526174", fontsize=10)
-    fig.delaxes(axes[0, 0])
-    fig.delaxes(axes[0, 1])
+    fig = plt.figure(figsize=(15, 8.5))
+    fig.suptitle(
+        "BEVERAGE SUPPLY CHAIN | MONTHLY EXECUTIVE BRIEF",
+        x=0.06,
+        y=0.97,
+        ha="left",
+        fontsize=18,
+        fontweight="bold",
+    )
+    fig.text(
+        0.06,
+        0.925,
+        "Montgomery County beverage sales • observed months only • baseline forecast",
+        color="#526174",
+        fontsize=10,
+    )
+    grid = fig.add_gridspec(
+        2,
+        4,
+        left=0.06,
+        right=0.98,
+        top=0.86,
+        bottom=0.16,
+        height_ratios=[0.7, 2.5],
+        hspace=0.55,
+        wspace=0.32,
+    )
     cards = [
         ("RETAIL SALES", f"${metrics['totals']['retail_sales_usd']:,.0f}", "recorded dollars"),
         ("WAREHOUSE SALES", f"{metrics['totals']['warehouse_sales_units']:,.0f}", "recorded units"),
@@ -422,24 +445,38 @@ def create_dashboard(monthly: pd.DataFrame, forecast: pd.DataFrame, metrics: dic
         ("FORECAST WINDOW", f"{FORECAST_MONTHS} months", metrics["coverage"]["forecast_start"] + " onward"),
     ]
     for index, (title, value, subtitle) in enumerate(cards):
-        col = index % 2
-        row = index // 2
-        ax = axes[row, col]
+        ax = fig.add_subplot(grid[0, index])
         ax.set_axis_off()
-        ax.text(0.05, 0.70, title, transform=ax.transAxes, fontsize=9, color="#526174", fontweight="bold")
-        ax.text(0.05, 0.30, value, transform=ax.transAxes, fontsize=20, color="#17324d", fontweight="bold")
-        ax.text(0.95, 0.30, subtitle, transform=ax.transAxes, fontsize=8, color="#526174", ha="right")
+        ax.add_patch(
+            Rectangle(
+                (0, 0),
+                1,
+                1,
+                transform=ax.transAxes,
+                facecolor="white",
+                edgecolor="#e6ebf0",
+                linewidth=1,
+                clip_on=False,
+            )
+        )
+        ax.text(0.08, 0.73, title, transform=ax.transAxes, fontsize=9, color="#526174", fontweight="bold")
+        ax.text(0.08, 0.38, value, transform=ax.transAxes, fontsize=19, color="#17324d", fontweight="bold")
+        ax.text(0.08, 0.15, subtitle, transform=ax.transAxes, fontsize=8, color="#526174")
 
-    history_ax, forecast_ax = axes[1, 0], axes[1, 1]
+    history_ax = fig.add_subplot(grid[1, :2])
+    forecast_ax = fig.add_subplot(grid[1, 2:])
+    observed_dates = pd.to_datetime(monthly[["year", "month"]].drop_duplicates().assign(day=1))
+    complete_dates = pd.date_range(observed_dates.min(), observed_dates.max(), freq="MS")
     for item_type, group in monthly.groupby("item_type"):
         group = group.sort_values(["year", "month"])
         dates = pd.to_datetime(group[["year", "month"]].assign(day=1))
-        history_ax.plot(dates, group["retail_sales_usd"], marker="o", markersize=2, linewidth=1.2, label=item_type)
+        series = pd.Series(group["retail_sales_usd"].to_numpy(), index=dates).reindex(complete_dates)
+        history_ax.plot(complete_dates, series, marker="o", markersize=2, linewidth=1.2, label=item_type)
     history_ax.set_title("Recorded retail sales • $", loc="left", fontweight="bold")
     history_ax.set_ylabel("Retail sales ($)")
     history_ax.grid(axis="y", alpha=0.2)
-    history_ax.tick_params(axis="x", rotation=30)
-    history_ax.legend(fontsize=7, ncol=2, frameon=False)
+    history_ax.tick_params(axis="x", rotation=25, labelsize=8)
+    history_ax.legend(fontsize=7, ncol=2, frameon=True, framealpha=0.9, loc="upper right")
 
     for item_type, group in forecast.groupby("item_type"):
         group = group.sort_values(["year", "month"])
@@ -452,18 +489,17 @@ def create_dashboard(monthly: pd.DataFrame, forecast: pd.DataFrame, metrics: dic
             label=item_type,
         )
     forecast_ax.set_title("12-month seasonal baseline • $", loc="left", fontweight="bold")
-    forecast_ax.set_ylabel("Forecast retail sales ($)")
+    forecast_ax.set_ylabel("Forecast ($)")
     forecast_ax.grid(axis="y", alpha=0.2)
-    forecast_ax.tick_params(axis="x", rotation=30)
-    forecast_ax.legend(fontsize=7, ncol=2, frameon=False)
+    forecast_ax.tick_params(axis="x", rotation=25, labelsize=8)
+    forecast_ax.legend(fontsize=7, ncol=2, frameon=True, framealpha=0.9, loc="upper right")
     fig.text(
         0.07,
-        0.025,
+        0.035,
         "Retail sales are dollars; transfers and warehouse sales are units. Missing periods are not zero demand. Forecast is a historical monthly-average baseline, not a causal or trend model.",
         color="#526174",
-        fontsize=8,
+        fontsize=7,
     )
-    fig.tight_layout(rect=(0.04, 0.06, 0.98, 0.91))
     image = ROOT / "dashboard" / "screenshots" / "dashboard_overview.png"
     image.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(image, dpi=160, bbox_inches="tight")
@@ -532,7 +568,7 @@ def create_dashboard(monthly: pd.DataFrame, forecast: pd.DataFrame, metrics: dic
     animation = FuncAnimation(
         gif_fig,
         reveal_forecast,
-        frames=FORECAST_MONTHS + 1,
+        frames=range(2, FORECAST_MONTHS + 1),
         interval=550,
         blit=True,
         repeat=True,
