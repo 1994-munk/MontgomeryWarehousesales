@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beverage Supply Chain | Executive Dashboard</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#17324d;background:#f4f7fb;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}.wrap{max-width:1220px;margin:auto;padding:32px 24px 48px}
+    header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
+    .eyebrow{font-size:11px;letter-spacing:.14em;font-weight:700;color:#63758a}
+    h1{font-size:clamp(27px,4vw,40px);margin:8px 0 6px;letter-spacing:-.04em}
+    .sub{color:#64758a;margin:0;font-size:14px}.date{background:#e8eef5;padding:10px 14px;border-radius:8px;font-size:12px;color:#41566d}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+    .card,.panel{background:white;border:1px solid #e6ebf0;border-radius:12px;box-shadow:0 3px 12px #20364d08}
+    .card{padding:18px}.label{font-size:11px;font-weight:700;color:#687b90;letter-spacing:.08em}
+    .value{font-size:25px;font-weight:750;margin:12px 0 4px;letter-spacing:-.03em}.hint{font-size:11px;color:#718197}
+    .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.panel{padding:20px;min-width:0}
+    .panel h2{font-size:15px;margin:0 0 4px}.caption{font-size:11px;color:#78879a;margin:0 0 16px}
+    select{padding:9px 12px;border:1px solid #dce4ec;border-radius:8px;background:white;color:#17324d}
+    .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    svg{width:100%;height:auto;overflow:visible}.chart{min-height:260px}
+    .axis{stroke:#dbe3eb;stroke-width:1}.line1{fill:none;stroke:#2864dc;stroke-width:3}.line2{fill:none;stroke:#e08b36;stroke-width:3;stroke-dasharray:7 5}
+    .point{fill:#2864dc}.tick{font-size:10px;fill:#738195}.legend{font-size:11px;color:#596c81;display:flex;gap:16px;margin-top:8px}
+    .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2864dc;margin-right:5px}.dash{display:inline-block;width:15px;border-top:2px dashed #e08b36;margin:0 5px 3px 0}
+    .bars{display:grid;gap:12px}.bar-row{display:grid;grid-template-columns:105px 1fr 60px;align-items:center;gap:9px;font-size:11px}
+    .bar-bg{background:#edf1f6;height:10px;border-radius:9px;overflow:hidden}.bar{height:100%;background:#2864dc;border-radius:9px}
+    .insights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.insight{padding:16px;border-left:3px solid #2864dc;background:#fff;border-radius:8px;color:#52657a;font-size:12px;line-height:1.5}
+    .note{font-size:11px;color:#748397;line-height:1.6;margin:18px 2px}
+    @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.insights{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div><div class="eyebrow">MONTGOMERY COUNTY · BEVERAGE DISTRIBUTION</div><h1>Supply chain &amp; demand outlook</h1><p class="sub">Monthly retail and warehouse performance with a transparent 12-month baseline forecast.</p></div>
+    <div class="date" id="period"></div>
+  </header>
+  <section class="cards" id="cards"></section>
+  <section class="grid">
+    <article class="panel">
+      <div class="panel-head"><div><h2>Retail sales &amp; baseline forecast</h2><p class="caption">Dollars · select a category · missing dates remain gaps</p></div><select id="category"></select></div>
+      <div id="trend" class="chart"></div><div class="legend"><span><i class="dot"></i>Recorded retail sales</span><span><i class="dash"></i>Forecast baseline</span></div>
+    </article>
+    <article class="panel"><h2>Recorded retail mix</h2><p class="caption">Share of recorded retail sales dollars</p><div id="mix" class="bars"></div></article>
+  </section>
+  <section class="insights" id="insights"></section>
+  <p class="note" id="note"></p>
+</main>
+<script>
+const DATA = __DATA__;
+const fmt = new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+const money = v => "$"+fmt.format(v||0);
+const cats = Object.keys(DATA.metrics.retail_sales_by_category);
+document.getElementById("period").textContent = `Observed ${DATA.metrics.source.date_start} – ${DATA.metrics.source.date_end}`;
+document.getElementById("cards").innerHTML = [
+  ["RETAIL SALES",money(DATA.metrics.totals.retail_sales_usd),"recorded dollars across observed months"],
+  ["WAREHOUSE SALES",fmt.format(DATA.metrics.totals.warehouse_sales_units),"recorded units · not dollars"],
+  ["DATA COVERAGE",`${DATA.metrics.coverage.observed_months} / ${DATA.metrics.coverage.total_months}`,"observed months · missing periods not imputed"],
+  ["12-MONTH OUTLOOK",money(DATA.metrics.forecast.retail_sales_usd_next_12m),"baseline retail sales dollars"]
+].map(c=>`<div class="card"><div class="label">${c[0]}</div><div class="value">${c[1]}</div><div class="hint">${c[2]}</div></div>`).join("");
+document.getElementById("category").innerHTML=cats.map(c=>`<option value="${c}">${c}</option>`).join("");
+const maxCategory = Math.max(...Object.values(DATA.metrics.retail_sales_by_category));
+document.getElementById("mix").innerHTML=cats.map(c=>`<div class="bar-row"><span>${c}</span><div class="bar-bg"><div class="bar" style="width:${100*DATA.metrics.retail_sales_by_category[c]/maxCategory}%"></div></div><strong>${(100*DATA.metrics.retail_sales_by_category[c]/DATA.metrics.totals.retail_sales_usd).toFixed(1)}%</strong></div>`).join("");
+const q = DATA.metrics.seasonality;
+const type = ["LIQUOR","WINE","BEER"].find(c=>q[c]&&q[c].retail_q4_vs_non_q4_pct!==null);
+document.getElementById("insights").innerHTML=[
+  `<div class="insight"><strong>${cats[0]}</strong> leads recorded retail sales with ${DATA.metrics.top_category_retail_share_pct}% of total dollars.</div>`,
+  `<div class="insight">Observed-month Q4 retail sales for <strong>${type||"selected categories"}</strong> averaged ${type?Math.abs(q[type].retail_q4_vs_non_q4_pct).toFixed(1)+"% "+(q[type].retail_q4_vs_non_q4_pct>=0?"above":"below"):"—"} its non-Q4 months.</div>`,
+  `<div class="insight"><strong>${DATA.metrics.coverage.missing_months} of ${DATA.metrics.coverage.total_months} months</strong> have no source records; the time series is discontinuous.</div>`
+].join("");
+const colors={retail:"#2864dc",forecast:"#e08b36"};
+function draw(){
+  const cat=document.getElementById("category").value;
+  const actual=DATA.monthly.filter(x=>x.item_type===cat).sort((a,b)=>a.year*100+a.month-b.year*100-b.month);
+  const future=DATA.forecast.filter(x=>x.item_type===cat).sort((a,b)=>a.year*100+a.month-b.year*100-b.month);
+  const W=720,H=250,L=62,R=12,T=16,B=36;
+  const vals=actual.map(x=>x.retail_sales_usd).concat(future.map(x=>x.forecast_retail_sales_usd));
+  const ymax=Math.max(...vals)*1.12||1;
+  const x=i=>L+(W-L-R)*i/(actual.length+future.length-1||1), y=v=>H-B-(H-T-B)*v/ymax;
+  const grid=[0,.25,.5,.75,1].map(p=>{const yy=y(ymax*p);return `<line class="axis" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/><text class="tick" x="${L-8}" y="${yy+3}" text-anchor="end">${money(ymax*p)}</text>`}).join("");
+  const points=actual.map((d,i)=>`${x(i)},${y(d.retail_sales_usd)}`).join(" ");
+  const fc=future.map((d,i)=>`${x(actual.length+i)},${y(d.forecast_retail_sales_usd)}`).join(" ");
+  const ticks=[actual[0],actual[Math.floor(actual.length/2)],actual[actual.length-1],future[future.length-1]].filter(Boolean).map(d=>{const i=d.forecast_month?actual.length+future.indexOf(d):actual.indexOf(d);return `<text class="tick" x="${x(i)}" y="${H-8}" text-anchor="middle">${d.forecast_month?d.forecast_month.slice(0,7):`${d.year}-${String(d.month).padStart(2,"0")}`}</text>`}).join("");
+  document.getElementById("trend").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly retail sales and forecast for ${cat}">${grid}<polyline class="line1" points="${points}"/><polyline class="line2" points="${fc}"/>${ticks}</svg>`;
+}
+document.getElementById("category").addEventListener("change",draw);draw();
+const evals=DATA.metrics.backtest;
+const scores=Object.values(evals).map(x=>x.weighted_mape_pct).filter(x=>x!==null);
+const backtest=scores.length?`2019 holdout weighted MAPE: ${scores.map(x=>x.toFixed(1)+"%").join(" (retail $, transfers, warehouse units: ")}${scores.length>1?")".repeat(scores.length-1):""}.`:"Holdout error unavailable.";
+document.getElementById("note").textContent=`Forecast: historical same-calendar-month category average; category average fallback when a matching month is unavailable. ${backtest} This is an explanatory baseline, not an inventory recommendation. The source has gaps in ${DATA.metrics.coverage.missing_periods.slice(0,8).join(", ")}${DATA.metrics.coverage.missing_periods.length>8?" and other months":""}. Retail sales are dollars; retail transfers and warehouse sales are reported as units and are not directly comparable.`;
+</script>
+</body></html>
